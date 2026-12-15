@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Café Lutetia – Website-Entwurf A (Demo)</title>
+<style>
+:root{--bg:#f6efe3;--ink:#2a211b;--mute:#6d5f52;--card:#fffaf2;--line:#e3d6c3;--acc:#2f5a43;--acc2:#b5542f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif}
+html[data-l=de] [lang=en],html[data-l=en] [lang=de]{display:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.02em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:18px;margin-top:1.2em}
+a{color:var(--acc)}
+.demo{background:#fff3c4;color:#2a2a2a;font-size:13px;text-align:center;padding:7px 12px}
+.demo b{background:#222;color:#fff;padding:1px 7px;border-radius:4px;margin-inline-end:6px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;padding-block:10px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.top nav{display:flex;gap:14px;font-size:14px}.top nav a{color:var(--ink);text-decoration:none}
+.lng button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 9px;border-radius:6px}
+.lng button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.w{max-width:1080px;margin:auto;padding-inline:20px}
+.hero{background:linear-gradient(135deg,#2f5a43,#1f3d2d);color:#f6efe3;padding:clamp(48px,9vw,110px) 0}
+.hero .w{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.hero .art{color:var(--acc2);width:100%;max-width:280px;justify-self:center;opacity:.9}
+.art svg{width:100%;height:auto;display:block}
+.kick{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--acc2)}
+.hero p.lead{font-size:19px;max-width:32em;opacity:.9}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;border:2px solid var(--acc)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.hot{background:var(--acc2);border-color:var(--acc2);color:#111}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.chips span{border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.85}
+section{padding:clamp(40px,6vw,72px) 0}section.alt{background:var(--card)}
+.sub{color:var(--mute);max-width:40em}
+.hl{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.hl li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+section.alt .hl li{background:var(--bg)}
+.hl small{grid-column:1/-1;color:var(--mute)}.pr{font-weight:700;color:var(--acc)}
+.ev{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ev li{display:grid;grid-template-columns:200px 1fr;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .when{grid-row:span 2;font-weight:700;color:var(--acc2)}.ev small{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.art{color:var(--acc);max-width:240px}
+table{border-collapse:collapse;width:100%;margin-top:8px}td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:42%;color:var(--mute)}
+.open{font-weight:700;margin:0}.open i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.note{font-size:13px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}
+footer{padding:32px 0 90px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;gap:1px;background:var(--line)}
+.bar a{flex:1;text-align:center;padding:14px 6px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+.bar a:nth-child(2){background:var(--acc2);color:#111}
+.bot{position:fixed;right:18px;bottom:18px;z-index:6;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 20px #0003;border:0;cursor:pointer}
+.botbox{position:fixed;right:18px;bottom:76px;z-index:6;width:min(330px,calc(100vw - 36px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;box-shadow:0 10px 30px #0003}
+.botbox p{margin:0 0 8px}.botbox .q{background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+@media(max-width:760px){.top nav{display:none}.hero .w,.two{grid-template-columns:1fr}.hero .art{display:none}.ev li{grid-template-columns:1fr}.ev .when{grid-row:auto}.bar{display:flex}.bot{bottom:66px}.botbox{bottom:120px}}
+</style></head><body>
+<div class="demo"><b>Entwurf / Demo</b><span lang="de">Website-Vorschlag A – keine offizielle Seite von Café Lutetia. Inhalte aus öffentlichen Angaben, ohne Gewähr.</span><span lang="en">Website proposal A – not an official page of Café Lutetia. Content from public information, not guaranteed.</span></div>
+<header class="top"><div class="w"><a class="logo" href="#">Café Lutetia</a>
+<nav><a href="#karte"><span lang="de">Karte</span><span lang="en">Menu</span></a><a href="#events"><span lang="de">Events</span><span lang="en">Events</span></a><a href="#garten"><span lang="de">Biergarten</span><span lang="en">Beer garden</span></a><a href="#besuch"><span lang="de">Besuch</span><span lang="en">Visit</span></a></nav>
+<div class="lng" role="group" aria-label="Sprache"><button data-set="de" aria-pressed="true">DE</button><button data-set="en" aria-pressed="false">EN</button></div></div></header>
+<div class="hero"><div class="w"><div>
+<p class="kick"><span lang="de">Café &amp; Bar · Altstadt Spandau</span><span lang="en">Café &amp; bar · Spandau old town</span></p><h1>Café Lutetia</h1><p class="lead"><span lang="de">Frühstück bis 15 Uhr, Tapas, Flammkuchen und Kuchen – und abends ein Glas mit Freunden. Ihr Wohnzimmer mitten in der Altstadt.</span><span lang="en">Breakfast until 3 pm, tapas, tarte flambée and cake – and a drink with friends in the evening. Your living room in the old town.</span></p>
+<div class="cta"><a class="btn hot" href="https://cafelutetia.eatbu.com/?lang=de"><span lang="de">Tisch reservieren</span><span lang="en">Book a table</span></a>
+<a class="btn ghost" href="menu.html"><span lang="de">Speisekarte</span><span lang="en">Menu</span></a>
+<a class="btn ghost" href="tel:+493035306613"><span lang="de">Anrufen</span><span lang="en">Call</span></a></div>
+<div class="chips"><span><span lang="de">Frühstück bis 15 Uhr</span><span lang="en">Breakfast until 3 pm</span></span><span><span lang="de">Spanische Tapas</span><span lang="en">Spanish tapas</span></span><span><span lang="de">Biergarten</span><span lang="en">Beer garden</span></span><span><span lang="de">Vegetarisch möglich</span><span lang="en">Vegetarian options</span></span></div></div>
+<div class="art"><svg viewBox="0 0 200 160" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 70h80v30a40 40 0 0 1-80 0z"/><path d="M130 78h12a14 14 0 0 1 0 28h-14"/><path d="M70 40c0-10 10-10 10-20M90 40c0-10 10-10 10-20M110 40c0-10 10-10 10-20"/><path d="M30 140h140"/></g></svg></div></div></div>
+<section id="karte"><div class="w"><h2><span lang="de">Aus unserer Karte</span><span lang="en">From our menu</span></h2>
+<p class="sub"><span lang="de">Spanische Tapas und frische Gerichte mit französischen und deutschen Einflüssen.</span><span lang="en">Spanish tapas and fresh dishes with French and German influences.</span></p><ul class="hl"><li><b><span lang="de">Plato de Tapas mixtas</span><span lang="en">Mixed tapas platter</span></b><span class="pr">15,90 / 27,50 €</span><small><span lang="de">warm und kalt, klein oder groß</span><span lang="en">hot and cold, small or large</span></small></li><li><b><span lang="de">Lutetia Mon Amour</span><span lang="en">Lutetia Mon Amour</span></b><span class="pr">29,50 €</span><small><span lang="de">Frühstück für zwei mit Lachs und Sekt</span><span lang="en">breakfast for two with salmon and bubbly</span></small></li><li><b><span lang="de">Flammkuchen Camembert</span><span lang="en">Camembert tarte flambée</span></b><span class="pr">10,20 €</span><small><span lang="de">Cranberries, karamellisierte Birne, Walnüsse, Honig</span><span lang="en">cranberries, caramelised pear, walnuts, honey</span></small></li><li><b><span lang="de">Käsespätzle</span><span lang="en">Cheese spätzle</span></b><span class="pr">9,20 €</span><small><span lang="de">ein Lutetia-Klassiker</span><span lang="en">a Lutetia classic</span></small></li></ul>
+<a class="btn" href="menu.html"><span lang="de">Ganze Speisekarte ansehen</span><span lang="en">See the full menu</span></a></div></section><section id="events" class="alt"><div class="w"><h2><span lang="de">Was bei uns los ist</span><span lang="en">What&#x27;s on</span></h2>
+<ul class="ev"><li><span class="when"><span lang="de">1. Sonntag im Monat, 10–14 Uhr</span><span lang="en">1st Sunday of the month, 10am–2pm</span></span><b><span lang="de">Brunch</span><span lang="en">Brunch</span></b><small><span lang="de">Reservierung telefonisch oder an der Theke.</span><span lang="en">Book by phone or at the counter.</span></small></li><li><span class="when"><span lang="de">2. und 4. Advent, 10–14 Uhr</span><span lang="en">2nd and 4th Advent Sunday, 10am–2pm</span></span><b><span lang="de">Advents-Brunch, 25,90 € pro Person</span><span lang="en">Advent brunch, €25.90 per person</span></b><small><span lang="de">Kaffee, Tee und Orangensaft inklusive. Reservierung dringend empfohlen.</span><span lang="en">Coffee, tea and orange juice included. Booking strongly recommended.</span></small></li><li><span class="when"><span lang="de">regelmäßig</span><span lang="en">regularly</span></span><b><span lang="de">Quiz-Abend</span><span lang="en">Quiz night</span></b><small><span lang="de">Teams anmelden unter 030 35306613.</span><span lang="en">Register your team on 030 35306613.</span></small></li><li><span class="when"><span lang="de">regelmäßig</span><span lang="en">regularly</span></span><b><span lang="de">Karaoke, Lesungen, Kunst, Backgammon-Liga</span><span lang="en">Karaoke, readings, art, backgammon league</span></b><small><span lang="de">Aktuelle Termine an der Theke.</span><span lang="en">Current dates at the counter.</span></small></li></ul>
+<p class="note"><span lang="de">Termine bitte vor Ort oder telefonisch bestätigen.</span><span lang="en">Please confirm dates on site or by phone.</span></p></div></section><section id="garten"><div class="w two"><div><h2><span lang="de">Biergarten unter Kastanien</span><span lang="en">Beer garden under chestnut trees</span></h2><p><span lang="de">Gegenüber vom Café, schattig unter Kastanien. Dazu Fassbier wie Berliner Kindl Zwickel und Guinness, Spritz und Cocktails.</span><span lang="en">Across the street, shady under chestnut trees. With draught beer like Berliner Kindl Zwickel and Guinness, spritz and cocktails.</span></p></div>
+<div class="art"><svg viewBox="0 0 200 160" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 70h80v30a40 40 0 0 1-80 0z"/><path d="M130 78h12a14 14 0 0 1 0 28h-14"/><path d="M70 40c0-10 10-10 10-20M90 40c0-10 10-10 10-20M110 40c0-10 10-10 10-20"/><path d="M30 140h140"/></g></svg></div></div></section><section id="besuch" class="alt"><div class="w two"><div><h2><span lang="de">Öffnungszeiten</span><span lang="en">Opening hours</span></h2>
+<p class="open" id="open"></p><table><tr><td><span lang="de">Montag</span><span lang="en">Monday</span></td><td><span lang="de">Ruhetag</span><span lang="en">closed</span></td></tr><tr><td><span lang="de">Dienstag–Donnerstag</span><span lang="en">Tuesday–Thursday</span></td><td><span lang="de">10–23 Uhr (Küche bis 22)</span><span lang="en">10am–11pm (kitchen until 10pm)</span></td></tr><tr><td><span lang="de">Freitag–Samstag</span><span lang="en">Friday–Saturday</span></td><td><span lang="de">10–2 Uhr (Küche bis 23)</span><span lang="en">10am–2am (kitchen until 11pm)</span></td></tr><tr><td><span lang="de">Sonntag</span><span lang="en">Sunday</span></td><td><span lang="de">10–22 Uhr (Küche bis 18)</span><span lang="en">10am–10pm (kitchen until 6pm)</span></td></tr></table><p class="note"><span lang="de">Feiertage: 24.12. 10–14 und 20–3 Uhr, 25.12. geschlossen, 26.12. 10–24 Uhr.</span><span lang="en">Holidays: 24 Dec 10am–2pm and 8pm–3am, 25 Dec closed, 26 Dec 10am–midnight.</span></p></div>
+<div><h2><span lang="de">So finden Sie uns</span><span lang="en">Find us</span></h2><p><b>Jüdenstraße 10, Ecke Charlottenstraße, 13597 Berlin</b><br><span lang="de">Wenige Gehminuten vom U-Bahnhof Altstadt Spandau (U7).</span><span lang="en">A few minutes&#x27; walk from Altstadt Spandau underground station (U7).</span></p>
+<p><a class="btn ghost" href="https://www.openstreetmap.org/search?query=J%C3%BCdenstra%C3%9Fe%2010%2C%2013597%20Berlin" target="_blank" rel="noopener"><span lang="de">Route planen</span><span lang="en">Get directions</span></a></p>
+<h3><span lang="de">Gruppen &amp; Feiern</span><span lang="en">Groups &amp; parties</span></h3><p><span lang="de">Geburtstag, Team-Abend oder Feier? Schreiben Sie uns, wir planen mit Ihnen.</span><span lang="en">Birthday, team night or party? Write to us and we&#x27;ll plan it with you.</span></p>
+<p><a href="mailto:reservierung@cafe-lutetia.com">reservierung@cafe-lutetia.com</a> · <a href="tel:+493035306613">030 35306613</a></p></div></div></section><section id="faq"><div class="w"><h2><span lang="de">Häufige Fragen</span><span lang="en">FAQ</span></h2><details><summary><span lang="de">Kann ich reservieren?</span><span lang="en">Can I book a table?</span></summary><p><span lang="de">Ja, online, per Telefon 030 35306613 oder per E-Mail an reservierung@cafe-lutetia.com.</span><span lang="en">Yes, online, by phone on 030 35306613 or by email to reservierung@cafe-lutetia.com.</span></p></details><details><summary><span lang="de">Bis wann gibt es Essen?</span><span lang="en">Until when is food served?</span></summary><p><span lang="de">Küche Di–Do bis 22 Uhr, Fr–Sa bis 23 Uhr, So bis 18 Uhr. Frühstück bis 15 Uhr.</span><span lang="en">Kitchen Tue–Thu until 10pm, Fri–Sat until 11pm, Sun until 6pm. Breakfast until 3pm.</span></p></details><details><summary><span lang="de">Gibt es vegetarische Gerichte?</span><span lang="en">Are there vegetarian dishes?</span></summary><p><span lang="de">Ja, viele – in der digitalen Karte können Sie danach filtern. Zu Allergenen fragen Sie bitte unser Personal.</span><span lang="en">Yes, many – you can filter for them in the digital menu. Please ask our staff about allergens.</span></p></details><details><summary><span lang="de">Muss ich für den Brunch reservieren?</span><span lang="en">Do I need to book for brunch?</span></summary><p><span lang="de">Ja, das empfehlen wir dringend.</span><span lang="en">Yes, we strongly recommend it.</span></p></details></div></section>
+<footer><div class="w"><b>Café Lutetia</b> · Jüdenstraße 10, Ecke Charlottenstraße, 13597 Berlin · 030 35306613 · <a href="mailto:info@cafe-lutetia.com">info@cafe-lutetia.com</a><br>
+<a href="https://example.com/bewertung/cafe-lutetia"><span lang="de">Bewerten Sie uns</span><span lang="en">Leave a review</span></a> · <span lang="de">Impressum und Datenschutz: vom Betreiber zu liefern</span><span lang="en">Imprint and privacy: to be supplied by the owner</span><br>
+<span class="note"><span lang="de">Demo-Inhalte aus öffentlichen Angaben (Website des Cafés, altstadt-spandau.de, Tagesspiegel), Stand Dezember 2026. Keine Fotos oder Logos des Cafés verwendet.</span><span lang="en">Demo content from public sources (café website, altstadt-spandau.de, Tagesspiegel), as of December 2026. No photos or logos of the café used.</span></span></div></footer>
+<nav class="bar"><a href="https://cafelutetia.eatbu.com/?lang=de"><span lang="de">Reservieren</span><span lang="en">Book</span></a><a href="menu.html"><span lang="de">Karte</span><span lang="en">Menu</span></a><a href="tel:+493035306613"><span lang="de">Anrufen</span><span lang="en">Call</span></a></nav>
+<button class="bot" id="bot" aria-expanded="false">💬 <span lang="de">Fragen?</span><span lang="en">Questions?</span></button>
+<div class="botbox" id="botbox" hidden><p><b><span lang="de">Digitaler Assistent (Vorschau)</span><span lang="en">Digital assistant (preview)</span></b></p>
+<p class="note"><span lang="de">Nur Vorschau. Der Assistent wird erst nach mehreren Testrunden und Freigabe durch das Café eingeschaltet.</span><span lang="en">Preview only. The assistant is switched on only after several test rounds and the café&#x27;s approval.</span></p>
+<div class="q"><b><span lang="de">Kann ich reservieren?</span><span lang="en">Can I book a table?</span></b><br><span lang="de">Ja, online, per Telefon 030 35306613 oder per E-Mail an reservierung@cafe-lutetia.com.</span><span lang="en">Yes, online, by phone on 030 35306613 or by email to reservierung@cafe-lutetia.com.</span></div><div class="q"><b><span lang="de">Bis wann gibt es Essen?</span><span lang="en">Until when is food served?</span></b><br><span lang="de">Küche Di–Do bis 22 Uhr, Fr–Sa bis 23 Uhr, So bis 18 Uhr. Frühstück bis 15 Uhr.</span><span lang="en">Kitchen Tue–Thu until 10pm, Fri–Sat until 11pm, Sun until 6pm. Breakfast until 3pm.</span></div></div>
+<script>
+const H=document.documentElement;
+function setL(l){H.dataset.l=l;H.lang=l;document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('site-l',l)}catch(_){};openNow()}
+document.querySelectorAll('.lng button').forEach(b=>b.onclick=()=>setL(b.dataset.set));
+const HRS=[[2, 600, 1380], [3, 600, 1380], [4, 600, 1380], [5, 600, 1560], [6, 600, 1560], [0, 600, 1320]];
+function openNow(){const n=new Date(),dw=n.getDay(),m=n.getHours()*60+n.getMinutes();let open=false;
+ for(const [d,a,b] of HRS){ if(d===dw&&m>=a&&m<b)open=true; if(d===(dw+6)%7&&b>1440&&m<b-1440)open=true; }
+ const el=document.getElementById('open');if(!el)return;const de=H.lang==='de';
+ el.innerHTML='<i style="background:'+(open?'#2e9d55':'#c4472d')+'"></i>'+(open?(de?'Jetzt geöffnet':'Open now'):(de?'Gerade geschlossen':'Closed right now'));}
+let s=new URLSearchParams(location.search).get('l');if(!s)try{s=localStorage.getItem('site-l')}catch(_){}
+setL(s||((navigator.language||'de').startsWith('de')?'de':'en'));
+const bot=document.getElementById('bot'),box=document.getElementById('botbox');
+bot.onclick=()=>{box.hidden=!box.hidden;bot.setAttribute('aria-expanded',!box.hidden)};
+</script></body></html>
